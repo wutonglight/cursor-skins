@@ -5,15 +5,16 @@
     "reg_key": "Arrow",
     "cn_name": "正常选择",
     "en_name": "Normal Select",
-    "pose_label": "闭眼抱臂得意",
+    "pose_label": "闭眼抱臂得意（高清半身）",
+    "size": 128,
     "hotspot": [
-      2,
-      2
+      4,
+      4
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116168
+    "bytes": 811980
   },
   {
     "stem": "02_Help",
@@ -22,14 +23,15 @@
     "cn_name": "帮助选择",
     "en_name": "Help Select",
     "pose_label": "托腮疑惑 + 浮动问号",
+    "size": 128,
     "hotspot": [
-      2,
-      2
+      4,
+      4
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116166
+    "bytes": 811978
   },
   {
     "stem": "03_Working",
@@ -37,15 +39,16 @@
     "reg_key": "AppStarting",
     "cn_name": "后台运行",
     "en_name": "Working in Background",
-    "pose_label": "歪头戳脸 + 加载环",
+    "pose_label": "歪头戳脸 + 加载珠环",
+    "size": 128,
     "hotspot": [
-      2,
-      2
+      4,
+      4
     ],
     "frames": 12,
     "jiffies": 4,
     "fps": 15.0,
-    "bytes": 116176
+    "bytes": 811988
   },
   {
     "stem": "04_Busy",
@@ -53,15 +56,16 @@
     "reg_key": "Wait",
     "cn_name": "忙碌 / 加载中",
     "en_name": "Busy",
-    "pose_label": "啃面包干饭 + 光环",
+    "pose_label": "啃面包干饭 + 旋转光环",
+    "size": 128,
     "hotspot": [
-      24,
-      24
+      64,
+      64
     ],
     "frames": 12,
     "jiffies": 4,
     "fps": 15.0,
-    "bytes": 116160
+    "bytes": 811970
   },
   {
     "stem": "05_Precision",
@@ -69,15 +73,16 @@
     "reg_key": "Crosshair",
     "cn_name": "精准选择",
     "en_name": "Precision Select",
-    "pose_label": "准星 + 举小红旗",
+    "pose_label": "呼吸准星 + 举小红旗",
+    "size": 128,
     "hotspot": [
-      11,
-      11
+      28,
+      28
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116172
+    "bytes": 811982
   },
   {
     "stem": "06_Text",
@@ -85,15 +90,16 @@
     "reg_key": "IBeam",
     "cn_name": "文本选择",
     "en_name": "Text Select",
-    "pose_label": "光标线 + 拿小本本写字",
+    "pose_label": "定制光标线 + 拿小本本写字",
+    "size": 128,
     "hotspot": [
-      8,
-      20
+      18,
+      48
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116166
+    "bytes": 811978
   },
   {
     "stem": "07_Handwriting",
@@ -101,15 +107,16 @@
     "reg_key": "NWPen",
     "cn_name": "手写",
     "en_name": "Handwriting",
-    "pose_label": "手写笔 + 拿小本本写字",
+    "pose_label": "钢笔尖 + 拿小本本写字",
+    "size": 128,
     "hotspot": [
-      2,
-      2
+      4,
+      4
     ],
     "frames": 12,
     "jiffies": 4,
     "fps": 15.0,
-    "bytes": 116166
+    "bytes": 811978
   },
   {
     "stem": "08_Unavailable",
@@ -118,14 +125,15 @@
     "cn_name": "不可用 / 禁止",
     "en_name": "Unavailable",
     "pose_label": "禁止标 + 惊慌发抖冒汗",
+    "size": 128,
     "hotspot": [
-      10,
-      10
+      26,
+      26
     ],
     "frames": 12,
     "jiffies": 4,
     "fps": 15.0,
-    "bytes": 116166
+    "bytes": 811978
   },
   {
     "stem": "09_ResizeNS",
@@ -134,14 +142,15 @@
     "cn_name": "垂直调整大小",
     "en_name": "Vertical Resize",
     "pose_label": "薄荷绿+红蝴蝶结双箭头",
+    "size": 128,
     "hotspot": [
-      24,
-      24
+      64,
+      64
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116170
+    "bytes": 811982
   },
   {
     "stem": "10_ResizeEW",
@@ -150,14 +159,15 @@
     "cn_name": "水平调整大小",
     "en_name": "Horizontal Resize",
     "pose_label": "薄荷绿+红蝴蝶结双箭头",
+    "size": 128,
     "hotspot": [
-      24,
-      24
+      64,
+      64
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116172
+    "bytes": 811984
   },
   {
     "stem": "11_ResizeNWSE",
@@ -166,14 +176,15 @@
     "cn_name": "沿对角线调整 1",
     "en_name": "Diagonal Resize 1",
     "pose_label": "薄荷绿+红蝴蝶结双箭头",
+    "size": 128,
     "hotspot": [
-      24,
-      24
+      64,
+      64
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116172
+    "bytes": 811984
   },
   {
     "stem": "12_ResizeNESW",
@@ -182,14 +193,15 @@
     "cn_name": "沿对角线调整 2",
     "en_name": "Diagonal Resize 2",
     "pose_label": "薄荷绿+红蝴蝶结双箭头",
+    "size": 128,
     "hotspot": [
-      24,
-      24
+      64,
+      64
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116172
+    "bytes": 811984
   },
   {
     "stem": "13_Move",
@@ -198,14 +210,15 @@
     "cn_name": "移动",
     "en_name": "Move",
     "pose_label": "四向箭头 + 元气握拳",
+    "size": 128,
     "hotspot": [
-      24,
-      24
+      64,
+      64
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116160
+    "bytes": 811970
   },
   {
     "stem": "14_Alternate",
@@ -214,14 +227,15 @@
     "cn_name": "候选 / 向上选择",
     "en_name": "Alternate Select",
     "pose_label": "向上箭头 + 举小红旗",
+    "size": 128,
     "hotspot": [
-      10,
-      2
+      24,
+      4
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116172
+    "bytes": 811982
   },
   {
     "stem": "15_Link",
@@ -230,14 +244,15 @@
     "cn_name": "链接选择",
     "en_name": "Link Select",
     "pose_label": "绯红箭头 + 开心招手 + 爱心",
+    "size": 128,
     "hotspot": [
-      2,
-      2
+      4,
+      4
     ],
     "frames": 12,
     "jiffies": 4,
     "fps": 15.0,
-    "bytes": 116166
+    "bytes": 811978
   },
   {
     "stem": "16_Location",
@@ -245,15 +260,16 @@
     "reg_key": "Pin",
     "cn_name": "位置选择 (Win11)",
     "en_name": "Location Select",
-    "pose_label": "定位图标 + 举小红旗",
+    "pose_label": "定位针 + 举小红旗",
+    "size": 128,
     "hotspot": [
-      10,
-      18
+      24,
+      46
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116170
+    "bytes": 811982
   },
   {
     "stem": "17_Person",
@@ -261,14 +277,15 @@
     "reg_key": "Person",
     "cn_name": "人物选择 (Win11)",
     "en_name": "Person Select",
-    "pose_label": "人物图标 + 开心招手",
+    "pose_label": "人物标 + 开心招手",
+    "size": 128,
     "hotspot": [
-      2,
-      2
+      4,
+      4
     ],
     "frames": 12,
     "jiffies": 5,
     "fps": 12.0,
-    "bytes": 116168
+    "bytes": 811980
   }
 ]

@@ -260,6 +260,34 @@ def main():
     preview.save(OUT_DIR / "_verify_cutouts.png")
     print("Saved verification sheet to", OUT_DIR / "_verify_cutouts.png")
 
+    # Export HD bust-up crops (top ~74-77%) with smooth arched alpha fade for crisp 128x128 cursors
+    bust_dir = ROOT / "assets" / "sprites_bust"
+    bust_dir.mkdir(parents=True, exist_ok=True)
+    keep_ratio = {
+        "wave": 0.74, "question_body": 0.74, "fist": 0.74, "panic_body": 0.74,
+        "write": 0.77, "smug": 0.74, "curious": 0.74, "eat": 0.75, "flag": 0.74,
+    }
+    for bname, ratio in keep_ratio.items():
+        im = Image.open(OUT_DIR / f"{bname}.png").convert("RGBA")
+        bw, bh = im.size
+        cut_y = int(round(bh * ratio))
+        crop = im.crop((0, 0, bw, cut_y)).copy()
+        cpx = crop.load()
+        fade_h = max(14, int(round(cut_y * 0.14)))
+        for y in range(cut_y - fade_h, cut_y):
+            for x in range(bw):
+                r, g, b, a = cpx[x, y]
+                if a == 0:
+                    continue
+                dx_norm = abs((x - bw / 2.0) / (bw / 2.0))
+                edge_lift = (dx_norm ** 2) * (fade_h * 0.28)
+                dist = (cut_y - 1 - y) - edge_lift
+                t = max(0.0, min(1.0, dist / fade_h))
+                smooth = t * t * (3.0 - 2.0 * t)
+                cpx[x, y] = (r, g, b, int(round(a * smooth)))
+        crop.save(bust_dir / f"{bname}.png")
+    print("Saved HD bust-up crops to", bust_dir)
+
 
 if __name__ == "__main__":
     main()
