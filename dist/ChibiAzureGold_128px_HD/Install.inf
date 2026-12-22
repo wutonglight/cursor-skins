@@ -1,0 +1,58 @@
+; Chibi Azure & Gold HD Animated Cursor Pack (128x128 Bust-Up Edition)
+; Right-click this file -> "Install" (Windows 11: Show more options -> Install)
+; Then select "Chibi Azure Gold HD (128px)" in Mouse Properties -> Pointers.
+
+[Version]
+signature="$CHICAGO$"
+
+[DefaultInstall]
+CopyFiles = Scheme.Cur
+AddReg    = Scheme.Reg
+
+[DestinationDirs]
+Scheme.Cur = 10,"%CUR_DIR%"
+
+[Scheme.Reg]
+HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,%10%\%CUR_DIR%\%help%,%10%\%CUR_DIR%\%work%,%10%\%CUR_DIR%\%busy%,%10%\%CUR_DIR%\%cross%,%10%\%CUR_DIR%\%Text%,%10%\%CUR_DIR%\%Hand%,%10%\%CUR_DIR%\%unavailiable%,%10%\%CUR_DIR%\%Vert%,%10%\%CUR_DIR%\%Horz%,%10%\%CUR_DIR%\%Dgn1%,%10%\%CUR_DIR%\%Dgn2%,%10%\%CUR_DIR%\%move%,%10%\%CUR_DIR%\%alternate%,%10%\%CUR_DIR%\%link%"
+HKCU,"Control Panel\Cursors","Pin",,"%10%\%CUR_DIR%\%pin%"
+HKCU,"Control Panel\Cursors","Person",,"%10%\%CUR_DIR%\%person%"
+
+[Scheme.Cur]
+"01_Normal.ani"
+"02_Help.ani"
+"03_Working.ani"
+"04_Busy.ani"
+"05_Precision.ani"
+"06_Text.ani"
+"07_Handwriting.ani"
+"08_Unavailable.ani"
+"09_ResizeNS.ani"
+"10_ResizeEW.ani"
+"11_ResizeNWSE.ani"
+"12_ResizeNESW.ani"
+"13_Move.ani"
+"14_Alternate.ani"
+"15_Link.ani"
+"16_Location.ani"
+"17_Person.ani"
+
+[Strings]
+CUR_DIR       = "Cursors\ChibiAzureGold_128px_HD"
+SCHEME_NAME   = "Chibi Azure Gold HD (128px)"
+pointer       = "01_Normal.ani"
+help          = "02_Help.ani"
+work          = "03_Working.ani"
+busy          = "04_Busy.ani"
+cross         = "05_Precision.ani"
+text          = "06_Text.ani"
+hand          = "07_Handwriting.ani"
+unavailiable  = "08_Unavailable.ani"
+vert          = "09_ResizeNS.ani"
+horz          = "10_ResizeEW.ani"
+dgn1          = "11_ResizeNWSE.ani"
+dgn2          = "12_ResizeNESW.ani"
+move          = "13_Move.ani"
+alternate     = "14_Alternate.ani"
+link          = "15_Link.ani"
+pin           = "16_Location.ani"
+person        = "17_Person.ani"

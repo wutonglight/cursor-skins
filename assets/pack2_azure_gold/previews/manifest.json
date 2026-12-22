@@ -1,0 +1,291 @@
+[
+  {
+    "stem": "01_Normal",
+    "file": "01_Normal.ani",
+    "reg_key": "Arrow",
+    "cn_name": "正常选择",
+    "en_name": "Normal Select",
+    "pose_label": "闭眼抱臂得意 + 星芒",
+    "size": 128,
+    "hotspot": [
+      4,
+      4
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811986
+  },
+  {
+    "stem": "02_Help",
+    "file": "02_Help.ani",
+    "reg_key": "Help",
+    "cn_name": "帮助选择",
+    "en_name": "Help Select",
+    "pose_label": "托腮疑惑 + 浮动蓝金问号",
+    "size": 128,
+    "hotspot": [
+      4,
+      4
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811984
+  },
+  {
+    "stem": "03_Working",
+    "file": "03_Working.ani",
+    "reg_key": "AppStarting",
+    "cn_name": "后台运行",
+    "en_name": "Working in Background",
+    "pose_label": "歪头戳脸 + 蓝金加载珠",
+    "size": 128,
+    "hotspot": [
+      4,
+      4
+    ],
+    "frames": 12,
+    "jiffies": 4,
+    "fps": 15.0,
+    "bytes": 811994
+  },
+  {
+    "stem": "04_Busy",
+    "file": "04_Busy.ani",
+    "reg_key": "Wait",
+    "cn_name": "忙碌 / 加载中",
+    "en_name": "Busy",
+    "pose_label": "眯眼啃面包 + 蓝金光环",
+    "size": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "frames": 12,
+    "jiffies": 4,
+    "fps": 15.0,
+    "bytes": 811978
+  },
+  {
+    "stem": "05_Precision",
+    "file": "05_Precision.ani",
+    "reg_key": "Crosshair",
+    "cn_name": "精准选择",
+    "en_name": "Precision Select",
+    "pose_label": "蓝金准星 + 举小红旗",
+    "size": 128,
+    "hotspot": [
+      27,
+      27
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811990
+  },
+  {
+    "stem": "06_Text",
+    "file": "06_Text.ani",
+    "reg_key": "IBeam",
+    "cn_name": "文本选择",
+    "en_name": "Text Select",
+    "pose_label": "蓝金光标线 + 翻本记笔记",
+    "size": 128,
+    "hotspot": [
+      17,
+      48
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811984
+  },
+  {
+    "stem": "07_Handwriting",
+    "file": "07_Handwriting.ani",
+    "reg_key": "NWPen",
+    "cn_name": "手写",
+    "en_name": "Handwriting",
+    "pose_label": "蓝金钢笔 + 翻本记笔记",
+    "size": 128,
+    "hotspot": [
+      4,
+      4
+    ],
+    "frames": 12,
+    "jiffies": 4,
+    "fps": 15.0,
+    "bytes": 811984
+  },
+  {
+    "stem": "08_Unavailable",
+    "file": "08_Unavailable.ani",
+    "reg_key": "No",
+    "cn_name": "不可用 / 禁止",
+    "en_name": "Unavailable",
+    "pose_label": "禁止标 + 黑脸惊慌发抖",
+    "size": 128,
+    "hotspot": [
+      25,
+      25
+    ],
+    "frames": 12,
+    "jiffies": 4,
+    "fps": 15.0,
+    "bytes": 811984
+  },
+  {
+    "stem": "09_ResizeNS",
+    "file": "09_ResizeNS.ani",
+    "reg_key": "SizeNS",
+    "cn_name": "垂直调整大小",
+    "en_name": "Vertical Resize",
+    "pose_label": "天蓝白+金十字星双箭头",
+    "size": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811988
+  },
+  {
+    "stem": "10_ResizeEW",
+    "file": "10_ResizeEW.ani",
+    "reg_key": "SizeWE",
+    "cn_name": "水平调整大小",
+    "en_name": "Horizontal Resize",
+    "pose_label": "天蓝白+金十字星双箭头",
+    "size": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811990
+  },
+  {
+    "stem": "11_ResizeNWSE",
+    "file": "11_ResizeNWSE.ani",
+    "reg_key": "SizeNWSE",
+    "cn_name": "沿对角线调整 1",
+    "en_name": "Diagonal Resize 1",
+    "pose_label": "天蓝白+金十字星双箭头",
+    "size": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811990
+  },
+  {
+    "stem": "12_ResizeNESW",
+    "file": "12_ResizeNESW.ani",
+    "reg_key": "SizeNESW",
+    "cn_name": "沿对角线调整 2",
+    "en_name": "Diagonal Resize 2",
+    "pose_label": "天蓝白+金十字星双箭头",
+    "size": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811990
+  },
+  {
+    "stem": "13_Move",
+    "file": "13_Move.ani",
+    "reg_key": "SizeAll",
+    "cn_name": "移动",
+    "en_name": "Move",
+    "pose_label": "蓝金四向箭头 + 元气握拳",
+    "size": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811978
+  },
+  {
+    "stem": "14_Alternate",
+    "file": "14_Alternate.ani",
+    "reg_key": "UpArrow",
+    "cn_name": "候选 / 向上选择",
+    "en_name": "Alternate Select",
+    "pose_label": "蓝金向上箭头 + 举小红旗",
+    "size": 128,
+    "hotspot": [
+      24,
+      4
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811990
+  },
+  {
+    "stem": "15_Link",
+    "file": "15_Link.ani",
+    "reg_key": "Hand",
+    "cn_name": "链接选择",
+    "en_name": "Link Select",
+    "pose_label": "天蓝箭头 + 招手 + 爱心星芒",
+    "size": 128,
+    "hotspot": [
+      4,
+      4
+    ],
+    "frames": 12,
+    "jiffies": 4,
+    "fps": 15.0,
+    "bytes": 811984
+  },
+  {
+    "stem": "16_Location",
+    "file": "16_Location.ani",
+    "reg_key": "Pin",
+    "cn_name": "位置选择 (Win11)",
+    "en_name": "Location Select",
+    "pose_label": "蓝金定位针 + 举小红旗",
+    "size": 128,
+    "hotspot": [
+      24,
+      46
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811988
+  },
+  {
+    "stem": "17_Person",
+    "file": "17_Person.ani",
+    "reg_key": "Person",
+    "cn_name": "人物选择 (Win11)",
+    "en_name": "Person Select",
+    "pose_label": "星金箭头 + 人物标 + 招手",
+    "size": 128,
+    "hotspot": [
+      4,
+      4
+    ],
+    "frames": 12,
+    "jiffies": 5,
+    "fps": 12.0,
+    "bytes": 811986
+  }
+]

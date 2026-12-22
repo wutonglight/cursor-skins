@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chibi Mint &amp; Crimson HD 128×128 动态鼠标皮肤预览</title>
+  <title>蓝金礼帽 &amp; 薄荷绯红 · 双套装高清动态鼠标皮肤预览</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .surface-checker {
@@ -26,17 +26,25 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-full">
   <div class="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-4">
-    <!-- Header -->
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pb-3 border-b border-[var(--border)]">
-      <div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <h1 class="text-base sm:text-lg font-semibold tracking-tight">Chibi Mint &amp; Crimson HD 动态鼠标皮肤</h1>
-          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">128×128 高清半身 · 17 枚 .ani</span>
+    <!-- Header + Pack Switcher -->
+    <header class="space-y-2.5 pb-3 border-b border-[var(--border)]">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="packTitle" class="text-base sm:text-lg font-semibold tracking-tight">蓝金礼帽 HD 动态鼠标皮肤</h1>
+            <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">128×128 高清 · 17 枚 .ani</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">一键切换两套皮肤对比；在测试区滑动手指或移动鼠标体验自动切换，点击任意卡片可锁定查看细节。</p>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] mt-1">原生 128×128 Retina 平滑渲染，可切换 48/64/96/128px 体验真实电脑尺寸与高清细节；在测试区滑动画手即可触发不同状态。</p>
+
+        <!-- Dual Pack Switcher -->
+        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 text-xs self-start shrink-0" role="tablist" aria-label="皮肤套装切换">
+          <button data-pack="azure" class="pack-btn px-3 py-1.5 rounded-lg font-medium transition-colors">套装 2 · 蓝金礼帽</button>
+          <button data-pack="mint" class="pack-btn px-3 py-1.5 rounded-lg font-medium transition-colors">套装 1 · 薄荷绯红</button>
+        </div>
       </div>
 
-      <!-- Compact Controls -->
+      <!-- Compact Control Row -->
       <div class="flex flex-wrap items-center gap-1.5 text-xs">
         <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" role="group" aria-label="背景切换">
           <button data-bg="dark" class="bg-btn px-2.5 py-1 rounded-md font-medium transition-colors">深色</button>
@@ -58,14 +66,13 @@
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
       <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-[var(--card-border)] text-xs">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-          <span id="stageStatus" class="font-medium truncate">当前：01_Normal · 正常选择（闭眼抱臂得意）</span>
+          <span class="inline-block w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+          <span id="stageStatus" class="font-medium truncate">当前：01_Normal · 正常选择</span>
         </div>
         <button id="unlockBtn" class="hidden shrink-0 px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">恢复自动切换</button>
       </div>
 
       <div id="playground" class="playground-active relative w-full h-64 sm:h-72 select-none overflow-hidden transition-colors" data-role="01_Normal">
-        <!-- Mock Desktop Controls -->
         <div class="absolute inset-0 p-3 sm:p-4 flex flex-col justify-between pointer-events-auto">
           <div data-role="13_Move" class="flex items-center justify-between px-3 py-2 rounded-lg border border-current/20 bg-current/[0.06]">
             <div class="flex items-center gap-2 text-xs font-medium pointer-events-none">
@@ -78,7 +85,7 @@
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 my-auto py-2">
-            <div data-role="15_Link" class="px-3 py-2.5 rounded-lg border border-rose-400/50 bg-rose-500/15 text-xs font-medium text-center">
+            <div data-role="15_Link" class="px-3 py-2.5 rounded-lg border border-sky-400/50 bg-sky-500/15 text-xs font-medium text-center">
               点我 / 链接按钮
             </div>
             <div data-role="06_Text" class="px-3 py-2.5 rounded-lg border border-teal-400/50 bg-teal-500/10 text-xs text-center font-mono">
@@ -87,7 +94,7 @@
             <div data-role="04_Busy" class="px-3 py-2.5 rounded-lg border border-amber-400/50 bg-amber-500/15 text-xs font-medium text-center">
               加载中 (干饭)
             </div>
-            <div data-role="03_Working" class="px-3 py-2.5 rounded-lg border border-sky-400/50 bg-sky-500/15 text-xs font-medium text-center">
+            <div data-role="03_Working" class="px-3 py-2.5 rounded-lg border border-indigo-400/50 bg-indigo-500/15 text-xs font-medium text-center">
               后台运行中…
             </div>
             <div data-role="08_Unavailable" class="px-3 py-2.5 rounded-lg border border-rose-500/45 bg-rose-500/10 text-xs opacity-85 text-center">
@@ -105,12 +112,11 @@
           </div>
         </div>
 
-        <!-- Floating Retina HD Animated Cursor Canvas -->
         <canvas id="stageCursor" class="pointer-events-none absolute top-0 left-0 z-20"></canvas>
       </div>
     </section>
 
-    <!-- All 17 HD Cursors Gallery -->
+    <!-- All 17 Cursors Gallery -->
     <section class="space-y-2.5">
       <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
         <span class="font-medium text-[var(--foreground)]">全套 17 枚高清动态光标（点击锁定到上方舞台）</span>
@@ -121,33 +127,68 @@
   </div>
 
   <script>
-    const ATLAS_DATA_URI = "assets/previews/atlas_128.webp";
     const SRC_SIZE = 128;
     const DPR = Math.min(window.devicePixelRatio || 2, 3);
 
-    const CURSORS = [
-      { idx: 0,  stem: "01_Normal",      cn: "正常选择",       pose: "闭眼抱臂得意",         hot: [4, 4],   fps: 12 },
-      { idx: 1,  stem: "02_Help",        cn: "帮助选择",       pose: "托腮疑惑 + 浮动问号",   hot: [4, 4],   fps: 12 },
-      { idx: 2,  stem: "03_Working",     cn: "后台运行",       pose: "歪头戳脸 + 加载珠环",   hot: [4, 4],   fps: 15 },
-      { idx: 3,  stem: "04_Busy",        cn: "忙碌 / 加载中",  pose: "啃面包干饭 + 光环",     hot: [64, 64], fps: 15 },
-      { idx: 4,  stem: "05_Precision",   cn: "精准选择",       pose: "呼吸准星 + 举小红旗",   hot: [28, 28], fps: 12 },
-      { idx: 5,  stem: "06_Text",        cn: "文本选择",       pose: "光标线 + 拿小本本写字", hot: [18, 48], fps: 12 },
-      { idx: 6,  stem: "07_Handwriting", cn: "手写",           pose: "钢笔尖 + 记笔记",       hot: [4, 4],   fps: 15 },
-      { idx: 7,  stem: "08_Unavailable", cn: "不可用 / 禁止",  pose: "禁止标 + 惊慌发抖冒汗", hot: [26, 26], fps: 15 },
-      { idx: 8,  stem: "09_ResizeNS",    cn: "垂直调整大小",   pose: "薄荷红宝石双箭头",      hot: [64, 64], fps: 12 },
-      { idx: 9,  stem: "10_ResizeEW",    cn: "水平调整大小",   pose: "薄荷红宝石双箭头",      hot: [64, 64], fps: 12 },
-      { idx: 10, stem: "11_ResizeNWSE",  cn: "对角调整 1",     pose: "薄荷红宝石双箭头",      hot: [64, 64], fps: 12 },
-      { idx: 11, stem: "12_ResizeNESW",  cn: "对角调整 2",     pose: "薄荷红宝石双箭头",      hot: [64, 64], fps: 12 },
-      { idx: 12, stem: "13_Move",        cn: "移动",           pose: "四向箭头 + 元气握拳",   hot: [64, 64], fps: 12 },
-      { idx: 13, stem: "14_Alternate",   cn: "候选 / 向上",    pose: "向上箭头 + 举小红旗",   hot: [24, 4],  fps: 12 },
-      { idx: 14, stem: "15_Link",        cn: "链接选择",       pose: "绯红箭头 + 招手 + 爱心", hot: [4, 4],   fps: 15 },
-      { idx: 15, stem: "16_Location",    cn: "位置 (Win11)",   pose: "定位针 + 举小红旗",     hot: [24, 46], fps: 12 },
-      { idx: 16, stem: "17_Person",      cn: "人物 (Win11)",   pose: "人物标 + 开心招手",     hot: [4, 4],   fps: 12 },
-    ];
-    const BY_STEM = Object.fromEntries(CURSORS.map(c => [c.stem, c]));
+    const PACKS = {
+      azure: {
+        title: "套装 2 · 蓝金礼帽 HD 动态鼠标皮肤",
+        atlasUri: "assets/pack2_azure_gold/previews/atlas_128.webp",
+        cursors: [
+          { idx: 0,  stem: "01_Normal",      cn: "正常选择",       pose: "闭眼抱臂得意 + 星芒",    hot: [4, 4],   fps: 12 },
+          { idx: 1,  stem: "02_Help",        cn: "帮助选择",       pose: "托腮疑惑 + 蓝金问号",    hot: [4, 4],   fps: 12 },
+          { idx: 2,  stem: "03_Working",     cn: "后台运行",       pose: "歪头戳脸 + 蓝金加载珠",  hot: [4, 4],   fps: 15 },
+          { idx: 3,  stem: "04_Busy",        cn: "忙碌 / 加载中",  pose: "眯眼啃面包 + 蓝金光环",  hot: [64, 64], fps: 15 },
+          { idx: 4,  stem: "05_Precision",   cn: "精准选择",       pose: "蓝金准星 + 举小红旗",    hot: [27, 27], fps: 12 },
+          { idx: 5,  stem: "06_Text",        cn: "文本选择",       pose: "蓝金光标线 + 翻本记笔记", hot: [17, 48], fps: 12 },
+          { idx: 6,  stem: "07_Handwriting", cn: "手写",           pose: "蓝金钢笔 + 记笔记",      hot: [4, 4],   fps: 15 },
+          { idx: 7,  stem: "08_Unavailable", cn: "不可用 / 禁止",  pose: "禁止标 + 黑脸惊慌发抖",  hot: [25, 25], fps: 15 },
+          { idx: 8,  stem: "09_ResizeNS",    cn: "垂直调整大小",   pose: "天蓝白+金十字星双箭头",  hot: [64, 64], fps: 12 },
+          { idx: 9,  stem: "10_ResizeEW",    cn: "水平调整大小",   pose: "天蓝白+金十字星双箭头",  hot: [64, 64], fps: 12 },
+          { idx: 10, stem: "11_ResizeNWSE",  cn: "对角调整 1",     pose: "天蓝白+金十字星双箭头",  hot: [64, 64], fps: 12 },
+          { idx: 11, stem: "12_ResizeNESW",  cn: "对角调整 2",     pose: "天蓝白+金十字星双箭头",  hot: [64, 64], fps: 12 },
+          { idx: 12, stem: "13_Move",        cn: "移动",           pose: "蓝金四向箭头 + 元气握拳", hot: [64, 64], fps: 12 },
+          { idx: 13, stem: "14_Alternate",   cn: "候选 / 向上",    pose: "蓝金向上箭头 + 举小红旗", hot: [24, 4],  fps: 12 },
+          { idx: 14, stem: "15_Link",        cn: "链接选择",       pose: "天蓝箭头 + 招手 + 爱心", hot: [4, 4],   fps: 15 },
+          { idx: 15, stem: "16_Location",    cn: "位置 (Win11)",   pose: "蓝金定位针 + 举小红旗",  hot: [24, 46], fps: 12 },
+          { idx: 16, stem: "17_Person",      cn: "人物 (Win11)",   pose: "星金箭头 + 人物标 + 招手", hot: [4, 4], fps: 12 },
+        ],
+      },
+      mint: {
+        title: "套装 1 · 薄荷绯红 HD 动态鼠标皮肤",
+        atlasUri: "assets/previews/atlas_128.webp",
+        cursors: [
+          { idx: 0,  stem: "01_Normal",      cn: "正常选择",       pose: "闭眼抱臂得意 + 星光",    hot: [4, 4],   fps: 12 },
+          { idx: 1,  stem: "02_Help",        cn: "帮助选择",       pose: "托腮疑惑 + 浮动红问号",  hot: [4, 4],   fps: 12 },
+          { idx: 2,  stem: "03_Working",     cn: "后台运行",       pose: "歪头戳脸 + 薄荷绯红珠环", hot: [4, 4],  fps: 15 },
+          { idx: 3,  stem: "04_Busy",        cn: "忙碌 / 加载中",  pose: "啃面包干饭 + 双色光环",  hot: [64, 64], fps: 15 },
+          { idx: 4,  stem: "05_Precision",   cn: "精准选择",       pose: "呼吸准星 + 举小红旗",    hot: [28, 28], fps: 12 },
+          { idx: 5,  stem: "06_Text",        cn: "文本选择",       pose: "光标线 + 拿小本本写字",  hot: [18, 48], fps: 12 },
+          { idx: 6,  stem: "07_Handwriting", cn: "手写",           pose: "绯红钢笔 + 记笔记",      hot: [4, 4],   fps: 15 },
+          { idx: 7,  stem: "08_Unavailable", cn: "不可用 / 禁止",  pose: "禁止标 + 惊慌发抖冒汗",  hot: [26, 26], fps: 15 },
+          { idx: 8,  stem: "09_ResizeNS",    cn: "垂直调整大小",   pose: "薄荷红宝石双箭头",       hot: [64, 64], fps: 12 },
+          { idx: 9,  stem: "10_ResizeEW",    cn: "水平调整大小",   pose: "薄荷红宝石双箭头",       hot: [64, 64], fps: 12 },
+          { idx: 10, stem: "11_ResizeNWSE",  cn: "对角调整 1",     pose: "薄荷红宝石双箭头",       hot: [64, 64], fps: 12 },
+          { idx: 11, stem: "12_ResizeNESW",  cn: "对角调整 2",     pose: "薄荷红宝石双箭头",       hot: [64, 64], fps: 12 },
+          { idx: 12, stem: "13_Move",        cn: "移动",           pose: "四向箭头 + 元气握拳",    hot: [64, 64], fps: 12 },
+          { idx: 13, stem: "14_Alternate",   cn: "候选 / 向上",    pose: "向上箭头 + 举小红旗",    hot: [24, 4],  fps: 12 },
+          { idx: 14, stem: "15_Link",        cn: "链接选择",       pose: "绯红箭头 + 招手 + 爱心", hot: [4, 4],   fps: 15 },
+          { idx: 15, stem: "16_Location",    cn: "位置 (Win11)",   pose: "绯红定位针 + 举小红旗",  hot: [24, 46], fps: 12 },
+          { idx: 16, stem: "17_Person",      cn: "人物 (Win11)",   pose: "薄荷箭头 + 人物标 + 招手", hot: [4, 4], fps: 12 },
+        ],
+      },
+    };
 
+    const atlasImages = {};
+    for (const [key, pack] of Object.entries(PACKS)) {
+      const img = new Image();
+      img.src = pack.atlasUri;
+      atlasImages[key] = img;
+    }
+
+    let activePack = "azure";
     let bgMode = "dark";
-    let displaySize = 96; // Default 96 CSS px backed by crisp 128px Retina HD source
+    let displaySize = 96;
     let showHotspot = false;
     let playing = true;
     let lockedStem = null;
@@ -157,6 +198,7 @@
     let lastTs = performance.now();
     let elapsed = 0;
 
+    const packTitle = document.getElementById("packTitle");
     const playground = document.getElementById("playground");
     const stageCursor = document.getElementById("stageCursor");
     const stageCtx = stageCursor.getContext("2d");
@@ -169,7 +211,13 @@
     const CARD_CSS_SIZE = 96;
     const cardCanvases = [];
 
-    CURSORS.forEach(cur => {
+    function getPack() { return PACKS[activePack]; }
+    function getCursorByStem(stem) {
+      return getPack().cursors.find(c => c.stem === stem) || getPack().cursors[0];
+    }
+
+    // Build 17 gallery cards once; switching packs updates labels & atlas source seamlessly!
+    PACKS.azure.cursors.forEach((cur, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.dataset.stem = cur.stem;
@@ -189,10 +237,10 @@
       meta.className = "w-full min-w-0";
       meta.innerHTML = `
         <div class="flex items-center justify-between gap-1">
-          <span class="text-xs font-semibold truncate">${cur.cn}</span>
+          <span class="card-cn text-xs font-semibold truncate">${cur.cn}</span>
           <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">${cur.stem.slice(0, 2)}</span>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${cur.pose}</div>
+        <div class="card-pose text-xs text-[var(--muted-foreground)] truncate mt-0.5">${cur.pose}</div>
       `;
 
       btn.appendChild(stageWrap);
@@ -206,8 +254,32 @@
       });
 
       galleryEl.appendChild(btn);
-      cardCanvases.push({ cur, canvas: cv, ctx: cv.getContext("2d"), wrap: stageWrap, btn });
+      cardCanvases.push({
+        idx,
+        stem: cur.stem,
+        canvas: cv,
+        ctx: cv.getContext("2d"),
+        wrap: stageWrap,
+        btn,
+        poseEl: meta.querySelector(".card-pose"),
+      });
     });
+
+    function applyPack() {
+      const pack = getPack();
+      packTitle.textContent = pack.title;
+      document.querySelectorAll(".pack-btn").forEach(b => {
+        const active = b.dataset.pack === activePack;
+        b.className = active
+          ? "pack-btn px-3 py-1.5 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors"
+          : "pack-btn px-3 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors";
+      });
+      cardCanvases.forEach((item, i) => {
+        item.poseEl.textContent = pack.cursors[i].pose;
+      });
+      updateStatusUI();
+      positionStageCursor();
+    }
 
     function applyBgMode() {
       document.querySelectorAll(".bg-btn").forEach(b => {
@@ -216,22 +288,20 @@
           ? "bg-btn px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors"
           : "bg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors";
       });
-
       const applySurface = (el) => {
         el.classList.remove("surface-checker");
         if (bgMode === "dark") {
-          el.style.backgroundColor = "#1a1e28";
-          el.style.color = "#e8edf5";
+          el.style.backgroundColor = "#181d2c";
+          el.style.color = "#e8eef8";
         } else if (bgMode === "light") {
-          el.style.backgroundColor = "#f4f6fa";
-          el.style.color = "#1e222c";
+          el.style.backgroundColor = "#f4f7fc";
+          el.style.color = "#1c2230";
         } else {
           el.style.backgroundColor = "transparent";
           el.style.color = "";
           el.classList.add("surface-checker");
         }
       };
-
       applySurface(playground);
       cardCanvases.forEach(item => applySurface(item.wrap));
     }
@@ -251,25 +321,22 @@
     }
 
     function updateStatusUI() {
-      const c = BY_STEM[activeStem] || CURSORS[0];
+      const c = getCursorByStem(activeStem);
       const lockTag = lockedStem ? " [已锁定]" : "";
       stageStatus.textContent = `当前：${c.stem} · ${c.cn}（${c.pose}）${lockTag}`;
       unlockBtn.classList.toggle("hidden", !lockedStem);
     }
 
     function updateCardSelection() {
-      cardCanvases.forEach(({ cur, btn }) => {
-        const isSel = cur.stem === activeStem;
-        btn.style.boxShadow = isSel ? "0 0 0 2px var(--primary)" : "";
+      cardCanvases.forEach(({ stem, btn }) => {
+        btn.style.boxShadow = stem === activeStem ? "0 0 0 2px var(--primary)" : "";
       });
     }
 
     function positionStageCursor() {
-      const c = BY_STEM[activeStem] || CURSORS[0];
+      const c = getCursorByStem(activeStem);
       const ratio = displaySize / SRC_SIZE;
-      const left = pointerX - c.hot[0] * ratio;
-      const top = pointerY - c.hot[1] * ratio;
-      stageCursor.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+      stageCursor.style.transform = `translate(${Math.round(pointerX - c.hot[0] * ratio)}px, ${Math.round(pointerY - c.hot[1] * ratio)}px)`;
     }
 
     function detectRoleAt(clientX, clientY) {
@@ -280,7 +347,7 @@
         const el = document.elementFromPoint(clientX, clientY);
         const roleEl = el && el.closest("[data-role]");
         const nextStem = roleEl ? roleEl.dataset.role : "01_Normal";
-        if (nextStem && BY_STEM[nextStem] && nextStem !== activeStem) {
+        if (nextStem && nextStem !== activeStem) {
           activeStem = nextStem;
           updateStatusUI();
           updateCardSelection();
@@ -294,11 +361,13 @@
       detectRoleAt(e.clientX, e.clientY);
     });
     playground.addEventListener("pointermove", e => {
-      if (e.pointerType === "mouse" || e.buttons > 0) {
-        detectRoleAt(e.clientX, e.clientY);
-      }
+      if (e.pointerType === "mouse" || e.buttons > 0) detectRoleAt(e.clientX, e.clientY);
     });
 
+    document.querySelectorAll(".pack-btn").forEach(b => b.addEventListener("click", () => {
+      activePack = b.dataset.pack;
+      applyPack();
+    }));
     document.querySelectorAll(".bg-btn").forEach(b => b.addEventListener("click", () => {
       bgMode = b.dataset.bg;
       applyBgMode();
@@ -325,57 +394,50 @@
       positionStageCursor();
     });
 
-    const atlasImg = new Image();
-    atlasImg.src = ATLAS_DATA_URI;
-
     function drawHotspot(ctx, hx, hy, canvasPx) {
       if (!showHotspot) return;
       const ratio = canvasPx / SRC_SIZE;
-      const cx = hx * ratio;
-      const cy = hy * ratio;
+      const cx = hx * ratio, cy = hy * ratio;
       const arm = Math.max(6, canvasPx * 0.08);
       ctx.save();
       ctx.strokeStyle = "#ff46c8";
       ctx.lineWidth = Math.max(1.5, DPR);
       ctx.beginPath();
-      ctx.moveTo(cx - arm, cy);
-      ctx.lineTo(cx + arm, cy);
-      ctx.moveTo(cx, cy - arm);
-      ctx.lineTo(cx, cy + arm);
+      ctx.moveTo(cx - arm, cy); ctx.lineTo(cx + arm, cy);
+      ctx.moveTo(cx, cy - arm); ctx.lineTo(cx, cy + arm);
       ctx.stroke();
       ctx.restore();
     }
 
     function render(now) {
-      if (playing) {
-        elapsed += (now - lastTs) / 1000;
-      }
+      if (playing) elapsed += (now - lastTs) / 1000;
       lastTs = now;
 
-      if (atlasImg.complete && atlasImg.naturalWidth > 0) {
-        const ac = BY_STEM[activeStem] || CURSORS[0];
+      const atlasImg = atlasImages[activePack];
+      const pack = getPack();
+      if (atlasImg && atlasImg.complete && atlasImg.naturalWidth > 0) {
+        const ac = getCursorByStem(activeStem);
         const aFrame = Math.floor(elapsed * ac.fps) % 12;
         stageCtx.clearRect(0, 0, stageCursor.width, stageCursor.height);
         stageCtx.imageSmoothingEnabled = true;
         stageCtx.imageSmoothingQuality = "high";
         stageCtx.drawImage(
-          atlasImg,
-          aFrame * SRC_SIZE, ac.idx * SRC_SIZE, SRC_SIZE, SRC_SIZE,
+          atlasImg, aFrame * SRC_SIZE, ac.idx * SRC_SIZE, SRC_SIZE, SRC_SIZE,
           0, 0, stageCursor.width, stageCursor.height
         );
         drawHotspot(stageCtx, ac.hot[0], ac.hot[1], stageCursor.width);
 
         for (const item of cardCanvases) {
-          const fr = Math.floor(elapsed * item.cur.fps) % 12;
+          const cur = pack.cursors[item.idx];
+          const fr = Math.floor(elapsed * cur.fps) % 12;
           item.ctx.clearRect(0, 0, item.canvas.width, item.canvas.height);
           item.ctx.imageSmoothingEnabled = true;
           item.ctx.imageSmoothingQuality = "high";
           item.ctx.drawImage(
-            atlasImg,
-            fr * SRC_SIZE, item.cur.idx * SRC_SIZE, SRC_SIZE, SRC_SIZE,
+            atlasImg, fr * SRC_SIZE, cur.idx * SRC_SIZE, SRC_SIZE, SRC_SIZE,
             0, 0, item.canvas.width, item.canvas.height
           );
-          drawHotspot(item.ctx, item.cur.hot[0], item.cur.hot[1], item.canvas.width);
+          drawHotspot(item.ctx, cur.hot[0], cur.hot[1], item.canvas.width);
         }
       }
       requestAnimationFrame(render);
@@ -383,9 +445,9 @@
 
     window.addEventListener("themechange", () => applyBgMode());
 
+    applyPack();
     applyBgMode();
     applySize();
-    updateStatusUI();
     updateCardSelection();
     requestAnimationFrame(() => {
       const rect = playground.getBoundingClientRect();
