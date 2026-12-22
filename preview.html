@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chibi Mint &amp; Crimson 48×48 动态鼠标皮肤预览</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    canvas.pixel-crisp {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .surface-checker {
+      background-image:
+        linear-gradient(45deg, rgba(128,128,128,0.18) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(128,128,128,0.18) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(128,128,128,0.18) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(128,128,128,0.18) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .playground-active {
+      cursor: none !important;
+      touch-action: none;
+    }
+    .playground-active * {
+      cursor: none !important;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-full">
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight">Chibi Mint &amp; Crimson 动态鼠标皮肤</h1>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">48×48 · 17 枚 .ani</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">在下方测试区滑动手指或移动鼠标，体验不同控件自动切换动态指针；点击任意卡片可锁定查看细节。</p>
+      </div>
+      <!-- Compact Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" role="group" aria-label="背景切换">
+          <button data-bg="dark" class="bg-btn px-2.5 py-1 rounded-md font-medium transition-colors">深色</button>
+          <button data-bg="light" class="bg-btn px-2.5 py-1 rounded-md font-medium transition-colors">浅色</button>
+          <button data-bg="checker" class="bg-btn px-2.5 py-1 rounded-md font-medium transition-colors">透明格</button>
+        </div>
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" role="group" aria-label="缩放倍数">
+          <button data-zoom="1" class="zoom-btn px-2 py-1 rounded-md font-mono transition-colors">1×</button>
+          <button data-zoom="2" class="zoom-btn px-2 py-1 rounded-md font-mono transition-colors">2×</button>
+          <button data-zoom="3" class="zoom-btn px-2 py-1 rounded-md font-mono transition-colors">3×</button>
+        </div>
+        <button id="hotspotToggle" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition-colors">热点</button>
+        <button id="playToggle" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition-colors">暂停</button>
+      </div>
+    </header>
+
+    <!-- Interactive Playground Stage -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+      <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-[var(--card-border)] text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="stageStatus" class="font-medium truncate">当前：01_Normal · 正常选择（闭眼抱臂得意）</span>
+        </div>
+        <button id="unlockBtn" class="hidden shrink-0 px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">恢复自动切换</button>
+      </div>
+
+      <div id="playground" class="playground-active relative w-full h-64 sm:h-72 select-none overflow-hidden transition-colors" data-role="01_Normal">
+        <!-- Mock Desktop Elements -->
+        <div class="absolute inset-0 p-3 sm:p-4 flex flex-col justify-between pointer-events-auto">
+          <!-- Mock Window Title Bar (Move) -->
+          <div data-role="13_Move" class="flex items-center justify-between px-3 py-2 rounded-lg border border-current/15 backdrop-blur-sm bg-current/[0.06]">
+            <div class="flex items-center gap-2 text-xs font-medium pointer-events-none">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="ml-1 opacity-85">拖动标题栏测试「移动」</span>
+            </div>
+            <span data-role="02_Help" class="px-2 py-0.5 rounded-full border border-current/25 text-xs font-semibold">? 帮助</span>
+          </div>
+
+          <!-- Interactive Controls Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 my-auto py-2">
+            <div data-role="15_Link" class="px-3 py-2.5 rounded-lg border border-rose-400/45 bg-rose-500/15 text-xs font-medium text-center">
+              点我 / 链接按钮
+            </div>
+            <div data-role="06_Text" class="px-3 py-2.5 rounded-lg border border-teal-400/45 bg-teal-500/10 text-xs text-center font-mono">
+              文本输入区 |
+            </div>
+            <div data-role="04_Busy" class="px-3 py-2.5 rounded-lg border border-amber-400/45 bg-amber-500/15 text-xs font-medium text-center">
+              加载中 (干饭)
+            </div>
+            <div data-role="03_Working" class="px-3 py-2.5 rounded-lg border border-sky-400/45 bg-sky-500/15 text-xs font-medium text-center">
+              后台运行中…
+            </div>
+            <div data-role="08_Unavailable" class="px-3 py-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 text-xs opacity-80 text-center">
+              ⊘ 禁用按钮
+            </div>
+            <div data-role="05_Precision" class="px-3 py-2.5 rounded-lg border border-purple-400/45 bg-purple-500/15 text-xs font-medium text-center">
+              ＋ 精准拾取
+            </div>
+          </div>
+
+          <!-- Bottom Resize Strip -->
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div data-role="10_ResizeEW" class="flex-1 text-center py-1 rounded border border-dashed border-current/25 opacity-80">↔ 水平调整</div>
+            <div data-role="09_ResizeNS" class="flex-1 text-center py-1 rounded border border-dashed border-current/25 opacity-80">↕ 垂直调整</div>
+            <div data-role="11_ResizeNWSE" class="flex-1 text-center py-1 rounded border border-dashed border-current/25 opacity-80">⤡ 对角调整</div>
+          </div>
+        </div>
+
+        <!-- Floating Live Animated Cursor Canvas -->
+        <canvas id="stageCursor" width="96" height="96" class="pixel-crisp pointer-events-none absolute top-0 left-0 z-20"></canvas>
+      </div>
+    </section>
+
+    <!-- All 17 Cursors Gallery -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <span class="font-medium text-[var(--foreground)]">全套 17 枚动态光标一览（点击锁定到上方舞台）</span>
+        <span class="font-mono">12 帧平滑循环</span>
+      </div>
+      <div id="gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+    </section>
+  </div>
+
+  <script>
+    const ATLAS_DATA_URI = "assets/previews/atlas.webp";
+    const CURSORS = [
+      { idx: 0,  stem: "01_Normal",      cn: "正常选择",       pose: "闭眼抱臂得意",         hot: [2, 2],   fps: 12 },
+      { idx: 1,  stem: "02_Help",        cn: "帮助选择",       pose: "托腮疑惑 + 浮动问号",   hot: [2, 2],   fps: 12 },
+      { idx: 2,  stem: "03_Working",     cn: "后台运行",       pose: "歪头戳脸 + 加载环",     hot: [2, 2],   fps: 15 },
+      { idx: 3,  stem: "04_Busy",        cn: "忙碌 / 加载中",  pose: "啃面包干饭 + 光环",     hot: [24, 24], fps: 15 },
+      { idx: 4,  stem: "05_Precision",   cn: "精准选择",       pose: "准星 + 举小红旗",       hot: [11, 11], fps: 12 },
+      { idx: 5,  stem: "06_Text",        cn: "文本选择",       pose: "光标线 + 拿小本本写字", hot: [8, 20],  fps: 12 },
+      { idx: 6,  stem: "07_Handwriting", cn: "手写",           pose: "手写笔 + 记笔记",       hot: [2, 2],   fps: 15 },
+      { idx: 7,  stem: "08_Unavailable", cn: "不可用 / 禁止",  pose: "禁止标 + 惊慌发抖冒汗", hot: [10, 10], fps: 15 },
+      { idx: 8,  stem: "09_ResizeNS",    cn: "垂直调整大小",   pose: "薄荷红宝石双箭头",      hot: [24, 24], fps: 12 },
+      { idx: 9,  stem: "10_ResizeEW",    cn: "水平调整大小",   pose: "薄荷红宝石双箭头",      hot: [24, 24], fps: 12 },
+      { idx: 10, stem: "11_ResizeNWSE",  cn: "对角调整 1",     pose: "薄荷红宝石双箭头",      hot: [24, 24], fps: 12 },
+      { idx: 11, stem: "12_ResizeNESW",  cn: "对角调整 2",     pose: "薄荷红宝石双箭头",      hot: [24, 24], fps: 12 },
+      { idx: 12, stem: "13_Move",        cn: "移动",           pose: "四向箭头 + 元气握拳",   hot: [24, 24], fps: 12 },
+      { idx: 13, stem: "14_Alternate",   cn: "候选 / 向上",    pose: "向上箭头 + 举小红旗",   hot: [10, 2],  fps: 12 },
+      { idx: 14, stem: "15_Link",        cn: "链接选择",       pose: "绯红箭头 + 招手 + 爱心", hot: [2, 2],   fps: 15 },
+      { idx: 15, stem: "16_Location",    cn: "位置 (Win11)",   pose: "定位针 + 举小红旗",     hot: [10, 18], fps: 12 },
+      { idx: 16, stem: "17_Person",      cn: "人物 (Win11)",   pose: "人物标 + 开心招手",     hot: [2, 2],   fps: 12 },
+    ];
+    const BY_STEM = Object.fromEntries(CURSORS.map(c => [c.stem, c]));
+
+    let bgMode = "dark";
+    let zoom = 2;
+    let showHotspot = false;
+    let playing = true;
+    let lockedStem = null;
+    let activeStem = "01_Normal";
+    let pointerX = 140;
+    let pointerY = 95;
+    let pausedTime = 0;
+    let lastTs = performance.now();
+    let elapsed = 0;
+
+    const playground = document.getElementById("playground");
+    const stageCursor = document.getElementById("stageCursor");
+    const stageCtx = stageCursor.getContext("2d");
+    const stageStatus = document.getElementById("stageStatus");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const galleryEl = document.getElementById("gallery");
+    const hotspotToggle = document.getElementById("hotspotToggle");
+    const playToggle = document.getElementById("playToggle");
+
+    const cardCanvases = [];
+
+    // Build gallery cards
+    CURSORS.forEach(cur => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.stem = cur.stem;
+      btn.className = "cursor-card text-left rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-2.5 flex flex-col items-center gap-1.5 transition-all hover:border-[var(--primary)] focus:outline-none";
+
+      const stageWrap = document.createElement("div");
+      stageWrap.className = "card-stage w-full h-24 rounded-lg flex items-center justify-center overflow-hidden transition-colors";
+
+      const cv = document.createElement("canvas");
+      cv.width = 96;
+      cv.height = 96;
+      cv.className = "pixel-crisp";
+      stageWrap.appendChild(cv);
+
+      const meta = document.createElement("div");
+      meta.className = "w-full min-w-0";
+      meta.innerHTML = `
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-xs font-semibold truncate">${cur.cn}</span>
+          <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">${cur.stem.slice(0, 2)}</span>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${cur.pose}</div>
+      `;
+
+      btn.appendChild(stageWrap);
+      btn.appendChild(meta);
+      btn.addEventListener("click", () => {
+        lockedStem = cur.stem;
+        activeStem = cur.stem;
+        updateStatusUI();
+        updateCardSelection();
+        playground.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      galleryEl.appendChild(btn);
+      cardCanvases.push({ cur, canvas: cv, ctx: cv.getContext("2d"), wrap: stageWrap, btn });
+    });
+
+    function applyBgMode() {
+      document.querySelectorAll(".bg-btn").forEach(b => {
+        const active = b.dataset.bg === bgMode;
+        b.className = active
+          ? "bg-btn px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors"
+          : "bg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors";
+      });
+
+      const applySurface = (el) => {
+        el.classList.remove("surface-checker");
+        if (bgMode === "dark") {
+          el.style.backgroundColor = "#1a1e28";
+          el.style.color = "#e8edf5";
+        } else if (bgMode === "light") {
+          el.style.backgroundColor = "#f4f6fa";
+          el.style.color = "#1e222c";
+        } else {
+          el.style.backgroundColor = "transparent";
+          el.style.color = "";
+          el.classList.add("surface-checker");
+        }
+      };
+
+      applySurface(playground);
+      cardCanvases.forEach(item => applySurface(item.wrap));
+    }
+
+    function applyZoom() {
+      document.querySelectorAll(".zoom-btn").forEach(b => {
+        const active = Number(b.dataset.zoom) === zoom;
+        b.className = active
+          ? "zoom-btn px-2 py-1 rounded-md font-mono bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors"
+          : "zoom-btn px-2 py-1 rounded-md font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors";
+      });
+      const px = 48 * zoom;
+      stageCursor.width = px;
+      stageCursor.height = px;
+      stageCursor.style.width = px + "px";
+      stageCursor.style.height = px + "px";
+      positionStageCursor();
+    }
+
+    function updateStatusUI() {
+      const c = BY_STEM[activeStem] || CURSORS[0];
+      const lockTag = lockedStem ? " [已锁定]" : "";
+      stageStatus.textContent = `当前：${c.stem} · ${c.cn}（${c.pose}）${lockTag}`;
+      unlockBtn.classList.toggle("hidden", !lockedStem);
+    }
+
+    function updateCardSelection() {
+      cardCanvases.forEach(({ cur, btn }) => {
+        const isSel = cur.stem === activeStem;
+        btn.style.boxShadow = isSel ? "0 0 0 2px var(--primary)" : "";
+      });
+    }
+
+    function positionStageCursor() {
+      const c = BY_STEM[activeStem] || CURSORS[0];
+      const left = pointerX - c.hot[0] * zoom;
+      const top = pointerY - c.hot[1] * zoom;
+      stageCursor.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+    }
+
+    function detectRoleAt(clientX, clientY) {
+      const rect = playground.getBoundingClientRect();
+      pointerX = Math.max(4, Math.min(rect.width - 4, clientX - rect.left));
+      pointerY = Math.max(4, Math.min(rect.height - 4, clientY - rect.top));
+      if (!lockedStem) {
+        const el = document.elementFromPoint(clientX, clientY);
+        const roleEl = el && el.closest("[data-role]");
+        const nextStem = roleEl ? roleEl.dataset.role : "01_Normal";
+        if (nextStem && BY_STEM[nextStem] && nextStem !== activeStem) {
+          activeStem = nextStem;
+          updateStatusUI();
+          updateCardSelection();
+        }
+      }
+      positionStageCursor();
+    }
+
+    playground.addEventListener("pointerdown", e => {
+      playground.setPointerCapture(e.pointerId);
+      detectRoleAt(e.clientX, e.clientY);
+    });
+    playground.addEventListener("pointermove", e => {
+      if (e.pointerType === "mouse" || e.buttons > 0) {
+        detectRoleAt(e.clientX, e.clientY);
+      }
+    });
+
+    document.querySelectorAll(".bg-btn").forEach(b => b.addEventListener("click", () => {
+      bgMode = b.dataset.bg;
+      applyBgMode();
+    }));
+    document.querySelectorAll(".zoom-btn").forEach(b => b.addEventListener("click", () => {
+      zoom = Number(b.dataset.zoom);
+      applyZoom();
+    }));
+    hotspotToggle.addEventListener("click", () => {
+      showHotspot = !showHotspot;
+      hotspotToggle.classList.toggle("bg-[var(--primary)]", showHotspot);
+      hotspotToggle.classList.toggle("text-[var(--primary-foreground)]", showHotspot);
+    });
+    playToggle.addEventListener("click", () => {
+      playing = !playing;
+      playToggle.textContent = playing ? "暂停" : "播放";
+      lastTs = performance.now();
+    });
+    unlockBtn.addEventListener("click", () => {
+      lockedStem = null;
+      activeStem = "01_Normal";
+      updateStatusUI();
+      updateCardSelection();
+      positionStageCursor();
+    });
+
+    const atlasImg = new Image();
+    atlasImg.src = ATLAS_DATA_URI;
+
+    function drawHotspot(ctx, hx, hy, scale) {
+      if (!showHotspot) return;
+      const cx = hx * scale + scale * 0.5;
+      const cy = hy * scale + scale * 0.5;
+      ctx.save();
+      ctx.strokeStyle = "#ff46c8";
+      ctx.lineWidth = Math.max(1, scale * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(cx - 5 * scale, cy);
+      ctx.lineTo(cx + 5 * scale, cy);
+      ctx.moveTo(cx, cy - 5 * scale);
+      ctx.lineTo(cx, cy + 5 * scale);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function render(now) {
+      if (playing) {
+        elapsed += (now - lastTs) / 1000;
+      }
+      lastTs = now;
+
+      if (atlasImg.complete && atlasImg.naturalWidth > 0) {
+        // Draw floating stage cursor
+        const ac = BY_STEM[activeStem] || CURSORS[0];
+        const aFrame = Math.floor(elapsed * ac.fps) % 12;
+        stageCtx.clearRect(0, 0, stageCursor.width, stageCursor.height);
+        stageCtx.imageSmoothingEnabled = false;
+        stageCtx.drawImage(
+          atlasImg,
+          aFrame * 48, ac.idx * 48, 48, 48,
+          0, 0, stageCursor.width, stageCursor.height
+        );
+        drawHotspot(stageCtx, ac.hot[0], ac.hot[1], zoom);
+
+        // Draw all 17 gallery cards
+        const cardScale = 2;
+        for (const item of cardCanvases) {
+          const fr = Math.floor(elapsed * item.cur.fps) % 12;
+          item.ctx.clearRect(0, 0, 96, 96);
+          item.ctx.imageSmoothingEnabled = false;
+          item.ctx.drawImage(
+            atlasImg,
+            fr * 48, item.cur.idx * 48, 48, 48,
+            0, 0, 96, 96
+          );
+          drawHotspot(item.ctx, item.cur.hot[0], item.cur.hot[1], cardScale);
+        }
+      }
+      requestAnimationFrame(render);
+    }
+
+    window.addEventListener("themechange", () => applyBgMode());
+
+    applyBgMode();
+    applyZoom();
+    updateStatusUI();
+    updateCardSelection();
+    // Center initial cursor nicely in playground
+    requestAnimationFrame(() => {
+      const rect = playground.getBoundingClientRect();
+      pointerX = rect.width * 0.5;
+      pointerY = rect.height * 0.45;
+      positionStageCursor();
+      requestAnimationFrame(render);
+    });
+  </script>
+</body>
+</html>
