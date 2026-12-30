@@ -35,8 +35,24 @@ $Map = [ordered]@{
 
 $CurReg = 'HKCU:\Control Panel\Cursors'
 $SchReg = 'HKCU:\Control Panel\Cursors\Schemes'
+$AccReg = 'HKCU:\Software\Microsoft\Accessibility'
 if (-not (Test-Path $SchReg)) { New-Item -Path $SchReg -Force | Out-Null }
+if (-not (Test-Path $AccReg)) { New-Item -Path $AccReg -Force | Out-Null }
 
+Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class CursorRefresh {
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, IntPtr pvParam, uint fWinIni);
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, uint pvParam, uint fWinIni);
+}
+"@
+[CursorRefresh]::SystemParametersInfo(0x2029, 0, [uint32]64, 0x03) | Out-Null
+
+Set-ItemProperty -Path $CurReg -Name 'CursorBaseSize' -Value 64 -Type DWord
+Set-ItemProperty -Path $AccReg -Name 'CursorSize' -Value 3 -Type DWord
 Set-ItemProperty -Path $CurReg -Name '(Default)' -Value $SchemeName
 Set-ItemProperty -Path $CurReg -Name 'Scheme Source' -Value 1 -Type DWord
 
@@ -52,14 +68,6 @@ $SchemeOrder = @(
 $SchemeValue = ($SchemeOrder | ForEach-Object { Join-Path $DstDir $Map[$_] }) -join ','
 Set-ItemProperty -Path $SchReg -Name $SchemeName -Value $SchemeValue -Type ExpandString
 
-Add-Type -TypeDefinition @"
-using System;
-using System.Runtime.InteropServices;
-public static class CursorRefresh {
-    [DllImport("user32.dll", SetLastError = true)]
-    public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, IntPtr pvParam, uint fWinIni);
-}
-"@
 [CursorRefresh]::SystemParametersInfo(0x0057, 0, [IntPtr]::Zero, 0x03) | Out-Null
 
 Write-Host ""
